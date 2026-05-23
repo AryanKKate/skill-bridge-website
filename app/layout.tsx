@@ -8,26 +8,11 @@ import './globals.css'
 const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
-export const metadata: Metadata = {
-  title: 'Skill Bridge Industrial Solutions - Manufacturing Excellence',
-  description: 'Professional training, placement, and industrial solutions for manufacturing excellence and workforce development. TPM, SMART, and lean manufacturing practices.',
-  generator: 'v0.app',
+export const metadata = {
+  title: 'Skill Bridge',
+  description: 'Industrial Solutions',
   icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+    icon: '/SkillBridge_logo.jpg', // your logo
   },
 }
 
