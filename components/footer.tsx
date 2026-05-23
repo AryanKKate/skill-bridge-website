@@ -9,10 +9,10 @@ export function Footer() {
           {/* Company Info */}
           <div>
             <h3 className="font-bold text-lg mb-4 flex items-center space-x-2">
-              <div className="w-6 h-6 bg-white rounded-full flex items-center justify-center text-[#1a3a52] text-xs font-bold">
+              {/* <div className="w-6 h-6 bg-white rounded-full flex items-center justify-center text-[#1a3a52] text-xs font-bold">
                 SB
-              </div>
-              <span>Skill Bridge</span>
+              </div> */}
+              <span>Skill Bridge Industrial Solutions</span>
             </h3>
             <p className="text-sm opacity-90">
               Bridging skills to industry success through practical training and workforce solutions.
@@ -30,7 +30,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/services" className="hover:opacity-80 transition-opacity">
-                  Services & Solutions
+                  Services
                 </Link>
               </li>
               <li>
@@ -89,7 +89,7 @@ export function Footer() {
 
         <div className="border-t border-primary-foreground/20 pt-8">
           <div className="flex flex-col sm:flex-row justify-between items-center text-sm opacity-90">
-            <p>&copy; 2024 Skill Bridge Industrial Solutions. All rights reserved.</p>
+            <p>&copy; 2026 Skill Bridge Industrial Solutions. All rights reserved.</p>
             <p className="mt-4 sm:mt-0">&quot;Bridging Skills to Industry Success&quot;</p>
           </div>
         </div>

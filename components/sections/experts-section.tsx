@@ -58,71 +58,73 @@ export function ExpertsSection() {
 
     window.addEventListener('wheel', handleWheel)
 
-    return () =>
+    return () => {
       window.removeEventListener(
         'wheel',
         handleWheel
       )
+    }
   }, [experts])
 
   if (loading) {
     return (
-      <section className="py-20 text-center">
+      <section className="py-12 text-center">
         Loading experts...
       </section>
     )
   }
 
   return (
-    <section className="py-24 bg-white overflow-hidden">
+    <section className="py-12 bg-white overflow-hidden">
 
-      <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-[#1a3a52]">
+      <div className="text-center mb-8">
+        <h2 className="text-3xl font-bold text-[#1a3a52]">
           Our Experts
         </h2>
 
-        <p className="text-gray-600 mt-4">
+        <p className="text-gray-600 mt-2">
           Meet our experienced professionals
         </p>
       </div>
 
-      <div className="relative h-[550px] flex justify-center items-center">
+      <div className="relative h-[420px] flex justify-center items-center">
 
         {experts.map((expert, index) => {
 
           let offset = index - activeIndex
 
-          if (
-            offset > experts.length / 2
-          )
+          if (offset > experts.length / 2)
             offset -= experts.length
 
-          if (
-            offset < -experts.length / 2
-          )
+          if (offset < -experts.length / 2)
             offset += experts.length
 
           return (
             <Card
               key={expert.id}
-              className="absolute w-[340px] transition-all duration-700"
+              className="absolute w-[300px] transition-all duration-700 shadow-lg"
               style={{
-                transform: `
-                  translateX(${offset * 220}px)
-                  scale(${offset === 0 ? 1 : 0.8})
-                  rotateY(${offset * -20}deg)
-                `,
-                opacity:
-                  offset === 0
-                    ? 1
-                    : 0.35,
-                zIndex:
-                  100 - Math.abs(offset)
-              }}
-            >
-              <div className="p-6 flex flex-col items-center">
+  transform: `
+    translateX(${offset * 200}px)
+    scale(${offset === 0 ? 1.05 : 0.82})
+    rotateY(${offset * -12}deg)
+  `,
+  opacity:
+    offset === 0
+      ? 1
+      : 0.45,
+  zIndex:
+    100 - Math.abs(offset),
 
-                <div className="relative w-32 h-32 rounded-full overflow-hidden border-4 border-[#1a3a52]">
+  filter:
+    offset === 0
+      ? 'none'
+      : 'blur(1px)'
+}}
+            >
+              <div className="p-4 flex flex-col items-center">
+
+                <div className="relative w-24 h-24 rounded-full overflow-hidden border-4 border-[#1a3a52]">
 
                   {expert.image ? (
                     <Image
@@ -132,21 +134,22 @@ export function ExpertsSection() {
                       className="object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full bg-[#1a3a52] flex items-center justify-center text-white">
+                    <div className="w-full h-full bg-[#1a3a52] flex items-center justify-center text-white text-xl font-bold">
                       {expert.Name[0]}
                     </div>
                   )}
+
                 </div>
 
-                <h3 className="mt-4 text-xl font-bold text-[#1a3a52]">
+                <h3 className="mt-3 text-lg font-bold text-[#1a3a52] text-center">
                   {expert.Name}
                 </h3>
 
-                <p className="text-[#ff6b35] font-semibold text-sm">
+                <p className="text-[#ff6b35] font-semibold text-sm text-center">
                   {expert.Subtitle}
                 </p>
 
-                <p className="text-gray-600 text-center mt-4">
+                <p className="text-gray-600 text-center mt-3 text-sm line-clamp-4">
                   {expert.Description}
                 </p>
 
@@ -155,22 +158,20 @@ export function ExpertsSection() {
           )
         })}
 
-        {/* Previous button */}
-
+        {/* Previous */}
         <button
           onClick={prevCard}
-          className="absolute left-4 p-3 rounded-full bg-white shadow-lg"
+          className="absolute left-6 p-2 rounded-full bg-white shadow-md hover:scale-110 transition"
         >
-          <ChevronLeft />
+          <ChevronLeft size={20}/>
         </button>
 
-        {/* Next button */}
-
+        {/* Next */}
         <button
           onClick={nextCard}
-          className="absolute right-4 p-3 rounded-full bg-white shadow-lg"
+          className="absolute right-6 p-2 rounded-full bg-white shadow-md hover:scale-110 transition"
         >
-          <ChevronRight />
+          <ChevronRight size={20}/>
         </button>
 
       </div>

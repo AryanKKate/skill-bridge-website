@@ -42,13 +42,17 @@ export function PastWorkSection() {
 
   const nextCard = () => {
     setActiveIndex((prev) =>
-      prev === projects.length - 1 ? 0 : prev + 1
+      prev === projects.length - 1
+        ? 0
+        : prev + 1
     )
   }
 
   const prevCard = () => {
     setActiveIndex((prev) =>
-      prev === 0 ? projects.length - 1 : prev - 1
+      prev === 0
+        ? projects.length - 1
+        : prev - 1
     )
   }
 
@@ -75,63 +79,64 @@ export function PastWorkSection() {
 
   if (loading) {
     return (
-      <section className="py-20 text-center bg-gray-50">
+      <section className="py-12 text-center bg-gray-50">
         Loading past work...
       </section>
     )
   }
 
   return (
-    <section className="py-24 bg-gray-50 overflow-hidden">
+    <section className="py-12 bg-gray-50 overflow-hidden">
 
-      <div className="text-center mb-16">
+      <div className="text-center mb-8">
 
-        <h2 className="text-4xl font-bold mb-4 text-[#1a3a52]">
+        <h2 className="text-3xl font-bold mb-2 text-[#1a3a52]">
           Our Past Work
         </h2>
 
-        <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-          Successful projects and partnerships that demonstrate our expertise
+        <p className="text-gray-600 max-w-xl mx-auto">
+          Successful projects and partnerships
         </p>
 
       </div>
 
-      <div className="relative h-[600px] flex justify-center items-center">
+      <div className="relative h-[450px] flex justify-center items-center">
 
         {projects.map((project, index) => {
 
           let offset = index - activeIndex
 
-          if (
-            offset > projects.length / 2
-          )
+          if (offset > projects.length / 2)
             offset -= projects.length
 
-          if (
-            offset < -projects.length / 2
-          )
+          if (offset < -projects.length / 2)
             offset += projects.length
 
           return (
             <Card
               key={project.id}
-              className="absolute w-[400px] overflow-hidden transition-all duration-700 shadow-xl"
+              className="absolute w-[340px] overflow-hidden transition-all duration-700 shadow-lg"
               style={{
-                transform: `
-                  translateX(${offset * 250}px)
-                  scale(${offset === 0 ? 1 : 0.8})
-                  rotateY(${offset * -15}deg)
-                `,
-                opacity:
-                  offset === 0
-                    ? 1
-                    : 0.3,
-                zIndex:
-                  100 - Math.abs(offset)
-              }}
+  transform: `
+    translateX(${offset * 200}px)
+    scale(${offset === 0 ? 1.05 : 0.82})
+    rotateY(${offset * -12}deg)
+  `,
+  opacity:
+    offset === 0
+      ? 1
+      : 0.45,
+  zIndex:
+    100 - Math.abs(offset),
+
+  filter:
+    offset === 0
+      ? 'none'
+      : 'blur(1px)'
+}}
             >
 
-              <div className="relative h-56 w-full">
+              <div className="relative h-44 w-full">
 
                 {project.image_link ? (
                   <Image
@@ -152,17 +157,17 @@ export function PastWorkSection() {
 
               </div>
 
-              <div className="p-6">
+              <div className="p-4">
 
-                <h3 className="text-xl font-bold text-[#1a3a52] mb-2">
+                <h3 className="text-lg font-bold text-[#1a3a52] mb-2">
                   {project.Company}
                 </h3>
 
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-600 text-sm mb-3 line-clamp-3">
                   {project.Description}
                 </p>
 
-                <div className="space-y-2 text-sm">
+                <div className="space-y-1 text-xs text-gray-500">
 
                   <p>
                     <span className="font-semibold">
@@ -196,16 +201,16 @@ export function PastWorkSection() {
 
         <button
           onClick={prevCard}
-          className="absolute left-5 z-50 bg-white p-3 rounded-full shadow-lg hover:scale-110 transition"
+          className="absolute left-6 p-2 rounded-full bg-white shadow-md hover:scale-110 transition z-50"
         >
-          <ChevronLeft />
+          <ChevronLeft size={20}/>
         </button>
 
         <button
           onClick={nextCard}
-          className="absolute right-5 z-50 bg-white p-3 rounded-full shadow-lg hover:scale-110 transition"
+          className="absolute right-6 p-2 rounded-full bg-white shadow-md hover:scale-110 transition z-50"
         >
-          <ChevronRight />
+          <ChevronRight size={20}/>
         </button>
 
       </div>
