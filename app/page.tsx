@@ -1,51 +1,47 @@
 import { HeroSection } from '@/components/sections/hero-section'
 import { HighlightsSection } from '@/components/sections/highlights-section'
+import { WhyChooseUsSection } from '@/components/sections/why-choose-us-section'
+import { IndustriesSection } from '@/components/sections/industries-section'
+import { TestimonialsSection } from '@/components/sections/testimonials-section'
 import { AboutSection } from '@/components/sections/about-section'
 import { PastWorkSection } from '@/components/sections/past-work-section'
 import { VisionMissionSection } from '@/components/sections/vision-mission-section'
 import { ExpertsSection } from '@/components/sections/experts-section'
+import { ContactCtaSection } from '@/components/sections/contact-cta-section'
 
 export default function Home() {
   return (
-    <main className="bg-gray-50 py-6">
+    <main className="bg-background">
 
-      <div className="max-w-7xl mx-auto px-4 space-y-6">
+      {/* Hero Section */}
+      <HeroSection />
 
-        <div className="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
-          <HeroSection />
-        </div>
+      {/* Core Services */}
+      <HighlightsSection />
 
-        <div className="w-full h-px bg-gray-200" />
+      {/* Why Choose Us */}
+      <WhyChooseUsSection />
 
-        <div className="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
-          <HighlightsSection />
-        </div>
+      {/* Industries */}
+      <IndustriesSection />
 
-        <div className="w-full h-px bg-gray-200" />
+      {/* Testimonials */}
+      <TestimonialsSection />
 
-        <div className="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
-          <AboutSection />
-        </div>
+      {/* About Section */}
+      <AboutSection />
 
-        <div className="w-full h-px bg-gray-200" />
+      {/* Past Work Section */}
+      <PastWorkSection />
 
-        <div className="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
-          <PastWorkSection />
-        </div>
+      {/* Vision Mission Section */}
+      <VisionMissionSection />
 
-        <div className="w-full h-px bg-gray-200" />
+      {/* Experts Section */}
+      <ExpertsSection />
 
-        <div className="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
-          <VisionMissionSection />
-        </div>
-
-        <div className="w-full h-px bg-gray-200" />
-
-        <div className="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
-          <ExpertsSection />
-        </div>
-
-      </div>
+      {/* Contact CTA Section */}
+      <ContactCtaSection />
 
     </main>
   )

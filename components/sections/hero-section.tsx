@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Users, Building2, Award, TrendingUp } from 'lucide-react'
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-[80vh] flex items-center justify-center bg-gradient-to-br from-[#1a3a52] via-[#1e4462] to-[#162d3f] text-white overflow-hidden">
+    <section className="relative min-h-[90vh] flex items-center justify-center bg-gradient-to-br from-primary via-primary/95 to-secondary text-white overflow-hidden">
 
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
@@ -12,39 +12,58 @@ export function HeroSection() {
         <div className="absolute bottom-0 right-0 w-72 h-72 bg-white rounded-full blur-3xl"></div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
           {/* Left Content */}
-          <div className="space-y-6">
+          <div className="space-y-8">
 
-            <div className="space-y-3">
+            <div className="space-y-4">
 
-              <h1 className="text-4xl md:text-5xl font-bold leading-tight">
+              <h1 className="text-hero text-white">
                 Bridging Skills to Industry Success
               </h1>
 
-              <p className="text-lg text-white/90">
+              <p className="text-body-lg text-white/90">
                 Professional training, placement support, and industrial solutions for manufacturing excellence.
               </p>
 
             </div>
 
-            {/* Divider line BEFORE buttons */}
-            <div className="w-160 h-[2px] bg-white/40 rounded-full" />
+            {/* Trust Metrics */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-1">
+                <p className="text-2xl font-bold text-accent">500+</p>
+                <p className="text-sm text-white/80">Trainees Trained</p>
+              </div>
+              <div className="space-y-1">
+                <p className="text-2xl font-bold text-accent">50+</p>
+                <p className="text-sm text-white/80">Industry Partners</p>
+              </div>
+              <div className="space-y-1">
+                <p className="text-2xl font-bold text-accent">98%</p>
+                <p className="text-sm text-white/80">Placement Rate</p>
+              </div>
+              <div className="space-y-1">
+                <p className="text-2xl font-bold text-accent">15+</p>
+                <p className="text-sm text-white/80">Years Experience</p>
+              </div>
+            </div>
+
+            {/* Divider line */}
+            <div className="w-full h-[1px] bg-white/20" />
 
             {/* Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row gap-4">
 
               <Button
                 asChild
                 size="lg"
-                variant="outline"
-                className="border-white text-white hover:bg-white/10"
+                className="bg-accent text-primary hover:bg-accent/90 font-semibold"
               >
-                <Link href="/services" className="flex items-center gap-2">
-                  Explore Services
+                <Link href="/contact" className="flex items-center gap-2">
+                  Get Training Consultation
                   <ArrowRight size={18} />
                 </Link>
               </Button>
@@ -55,8 +74,8 @@ export function HeroSection() {
                 variant="outline"
                 className="border-white text-white hover:bg-white/10"
               >
-                <Link href="/contact">
-                  Contact Us
+                <Link href="#highlights">
+                  Explore Programs
                 </Link>
               </Button>
 
@@ -67,22 +86,43 @@ export function HeroSection() {
           {/* Right Visual */}
           <div className="hidden md:flex justify-center">
 
-            <div className="relative w-full max-w-md h-72">
+            <div className="relative w-full max-w-md">
 
-              <div className="absolute inset-0 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/20"></div>
+              {/* Background layers */}
+              <div className="absolute inset-0 bg-white/10 rounded-3xl backdrop-blur-sm border border-white/20 transform -rotate-3"></div>
+              <div className="absolute inset-2 bg-white/5 rounded-2xl border border-white/10 transform rotate-2"></div>
 
-              <div className="absolute inset-6 bg-gradient-to-br from-white/20 to-transparent rounded-xl flex items-center justify-center">
+              {/* Main card */}
+              <div className="relative bg-gradient-to-br from-white/15 to-white/5 rounded-2xl p-8 backdrop-blur border border-white/20 space-y-6">
 
-                <div className="text-center">
+                {/* Icon Grid */}
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="flex flex-col items-center justify-center p-4 bg-white/10 rounded-lg hover:bg-white/15 transition-colors">
+                    <Users size={32} className="mb-2 text-accent" />
+                    <p className="text-xs text-white/80 text-center">Expert Trainers</p>
+                  </div>
+                  <div className="flex flex-col items-center justify-center p-4 bg-white/10 rounded-lg hover:bg-white/15 transition-colors">
+                    <Building2 size={32} className="mb-2 text-accent" />
+                    <p className="text-xs text-white/80 text-center">Industry Focus</p>
+                  </div>
+                  <div className="flex flex-col items-center justify-center p-4 bg-white/10 rounded-lg hover:bg-white/15 transition-colors">
+                    <Award size={32} className="mb-2 text-accent" />
+                    <p className="text-xs text-white/80 text-center">Certification</p>
+                  </div>
+                  <div className="flex flex-col items-center justify-center p-4 bg-white/10 rounded-lg hover:bg-white/15 transition-colors">
+                    <TrendingUp size={32} className="mb-2 text-accent" />
+                    <p className="text-xs text-white/80 text-center">Career Growth</p>
+                  </div>
+                </div>
 
-                  <p className="text-white/80 text-base font-semibold">
-                    Industrial Excellence Platform
+                {/* Text */}
+                <div className="text-center space-y-2 border-t border-white/10 pt-4">
+                  <p className="text-white/90 font-semibold">
+                    Manufacturing Excellence Platform
                   </p>
-
-                  <p className="text-white/60 text-sm mt-1">
-                    Manufacturing • Training • Solutions
+                  <p className="text-white/60 text-sm">
+                    TPM • Lean • Industrial Solutions
                   </p>
-
                 </div>
 
               </div>

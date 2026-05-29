@@ -1,10 +1,10 @@
 import Link from 'next/link'
-import { Mail, Phone, MapPin } from 'lucide-react'
+import { Mail, Phone, MapPin, Linkedin, Facebook, Twitter } from 'lucide-react'
 
 export function Footer() {
   return (
-    <footer className="bg-[#1a3a52] text-white mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <footer className="bg-primary text-white mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Company Info */}
           <div>
@@ -87,10 +87,26 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-primary-foreground/20 pt-8">
-          <div className="flex flex-col sm:flex-row justify-between items-center text-sm opacity-90">
-            <p>&copy; 2026 Skill Bridge Industrial Solutions. All rights reserved.</p>
-            <p className="mt-4 sm:mt-0">&quot;Bridging Skills to Industry Success&quot;</p>
+        <div className="border-t border-white/20 pt-8">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div className="text-sm opacity-90">
+              <p>&copy; 2026 Skill Bridge Industrial Solutions. All rights reserved.</p>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-4">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors p-2 hover:bg-white/10 rounded-full">
+                <Linkedin size={18} />
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors p-2 hover:bg-white/10 rounded-full">
+                <Facebook size={18} />
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors p-2 hover:bg-white/10 rounded-full">
+                <Twitter size={18} />
+              </a>
+            </div>
+
+            <p className="text-sm opacity-90 text-center sm:text-right">&quot;Bridging Skills to Industry Success&quot;</p>
           </div>
         </div>
       </div>

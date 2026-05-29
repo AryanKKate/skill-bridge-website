@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export function Navbar() {
@@ -12,7 +12,7 @@ export function Navbar() {
   const toggleMenu = () => setIsOpen(!isOpen)
 
   return (
-<nav className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-md">
+<nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200/50 shadow-sm">
   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <div className="flex justify-between items-center h-20">
@@ -37,55 +37,69 @@ export function Navbar() {
 
         <Link
           href="/"
-          className="text-gray-700 hover:text-[#1a3a52] transition-all duration-200 font-medium relative group"
+          className="text-primary hover:text-accent transition-all duration-200 font-medium relative group"
         >
           Home
-          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#1a3a52] to-[#ff6b35] group-hover:w-full transition-all duration-300"/>
+          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"/>
         </Link>
 
         <Link
-          href="/services"
-          className="text-gray-700 hover:text-[#1a3a52] transition-all duration-200 font-medium relative group"
+          href="#highlights"
+          className="text-primary hover:text-accent transition-all duration-200 font-medium relative group"
         >
           Services
-          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#1a3a52] to-[#ff6b35] group-hover:w-full transition-all duration-300"/>
+          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"/>
         </Link>
 
         <Link
           href="/contact"
-          className="text-gray-700 hover:text-[#1a3a52] transition-all duration-200 font-medium relative group"
+          className="text-primary hover:text-accent transition-all duration-200 font-medium relative group"
         >
           Contact
-          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#1a3a52] to-[#ff6b35] group-hover:w-full transition-all duration-300"/>
+          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"/>
         </Link>
 
       </div>
 
-      {/* Mobile Button */}
-      <button
-        onClick={toggleMenu}
-        className="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100"
-      >
-        {isOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
+      {/* CTA Button and Mobile Menu Toggle */}
+      <div className="flex items-center gap-4">
+        <Button
+          asChild
+          className="hidden md:flex bg-accent text-primary hover:bg-accent/90 font-semibold"
+          size="sm"
+        >
+          <Link href="/contact" className="flex items-center gap-2">
+            <Phone size={16} />
+            Book Consultation
+          </Link>
+        </Button>
+
+        {/* Mobile Button */}
+        <button
+          onClick={toggleMenu}
+          className="md:hidden p-2 rounded-md text-primary hover:bg-gray-100"
+        >
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
 
     </div>
 
     {/* Mobile Menu */}
     {isOpen && (
-      <div className="md:hidden pb-4 space-y-4 bg-gray-50 border-t">
+      <div className="md:hidden pb-4 space-y-4 bg-white/95 backdrop-blur-sm border-t">
 
         <Link
           href="/"
-          className="block text-gray-700 hover:text-[#1a3a52] px-2 py-2"
+          className="block text-primary hover:text-accent px-4 py-2 font-medium"
           onClick={() => setIsOpen(false)}
         >
           Home
         </Link>
 
         <Link
-          href="/services"
-          className="block text-gray-700 hover:text-[#1a3a52] px-2 py-2"
+          href="#highlights"
+          className="block text-primary hover:text-accent px-4 py-2 font-medium"
           onClick={() => setIsOpen(false)}
         >
           Services
@@ -93,11 +107,20 @@ export function Navbar() {
 
         <Link
           href="/contact"
-          className="block text-gray-700 hover:text-[#1a3a52] px-2 py-2"
+          className="block text-primary hover:text-accent px-4 py-2 font-medium"
           onClick={() => setIsOpen(false)}
         >
           Contact
         </Link>
+
+        <div className="px-4 pt-2">
+          <Button
+            asChild
+            className="w-full bg-accent text-primary hover:bg-accent/90"
+          >
+            <Link href="/contact">Book Consultation</Link>
+          </Button>
+        </div>
 
       </div>
     )}

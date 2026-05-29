@@ -75,7 +75,8 @@
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
+  --font-sans: 'Inter', 'Geist', 'Geist Fallback';
+  --font-serif: 'Poppins', 'Geist', 'Geist Fallback';
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -121,5 +122,32 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Typography Utilities */
+@layer utilities {
+  .text-hero {
+    @apply text-5xl sm:text-6xl md:text-7xl font-serif font-bold leading-tight tracking-tight;
+  }
+  
+  .text-section-title {
+    @apply text-4xl sm:text-5xl font-serif font-bold leading-tight tracking-tight;
+  }
+  
+  .text-subsection-title {
+    @apply text-2xl sm:text-3xl font-serif font-semibold leading-snug;
+  }
+  
+  .text-card-title {
+    @apply text-xl font-serif font-semibold;
+  }
+  
+  .text-body-lg {
+    @apply text-lg leading-relaxed;
+  }
+  
+  .text-body-base {
+    @apply text-base leading-relaxed;
   }
 }
